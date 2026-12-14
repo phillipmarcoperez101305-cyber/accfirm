@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "../../lib/site";
 import Layout from "../../layouts/Layout.astro";
 import { services } from "../../data/firm";
 import { ArrowLeft, ArrowUpRight } from "@lucide/astro";
@@ -11,13 +12,13 @@ const { service } = Astro.props;
 <Layout title={`${service.title} in Davao City | Cyrell&Co Inc.`} description={service.summary}>
   <div class="page-heading">
     <div class="wrap">
-      <a class="text-link" href="/#services">
+      <a class="text-link" href={sitePath("/#services")}>
         <ArrowLeft size={18} />
         All services
       </a>
       <h1>{service.title}</h1>
       <p>{service.introduction}</p>
-      <button class="btn btn-blue" data-book data-service={service.slug}>
+      <button class="btn btn-primary" data-book data-service={service.slug}>
         Book a consultation <ArrowUpRight size={21} />
       </button>
     </div>

@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "../lib/site";
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import { services, faqs, email } from "../data/firm";
@@ -64,7 +65,7 @@ const features = [
         {services.map((service, index) => {
           const Icon = icons[index];
           return (
-            <a class="service" href={`/services/${service.slug}/`}>
+            <a class="service" href={sitePath(`/services/${service.slug}/`)}>
               <div>
                 <Icon size={38} stroke-width={1.5} />
                 <span class="circle">
@@ -82,7 +83,7 @@ const features = [
   <section id="about" class="block">
     <div class="wrap split">
       <img
-        src="/images/firm.webp"
+        src={sitePath("/images/firm.webp")}
         alt="Two professionals looking over financial reports together"
         width="764"
         height="507"
@@ -117,9 +118,15 @@ const features = [
       </h2>
       <div class="guides">
         {guides.map((guide) => (
-          <a href={`/insights/${guide.slug}/`}>
+          <a href={sitePath(`/insights/${guide.slug}/`)}>
             <div>
-              <img width="764" height="507" loading="lazy" src={`/images/${guide.image}.webp`} alt="" />
+              <img
+                width="764"
+                height="507"
+                loading="lazy"
+                src={sitePath(`/images/${guide.image}.webp`)}
+                alt=""
+              />
             </div>
             <p>{guide.category}</p>
             <h3>

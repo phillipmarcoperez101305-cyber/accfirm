@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "../../lib/site";
 import { ArrowLeft, ArrowRight, Printer, ExternalLink } from "@lucide/astro";
 import Layout from "../../layouts/Layout.astro";
 import { guides } from "../../data/guides";
@@ -13,7 +14,7 @@ const service = services.find((s) => s.slug === guide.service)!;
 <Layout title={`${guide.title} | Cyrell&Co Inc.`} description={guide.description}>
   <article class="wrap article">
     <div class="byline">
-      <a class="text-link" href="/#insights">
+      <a class="text-link" href={sitePath("/#insights")}>
         <ArrowLeft size={18} />
         All insights
       </a>
@@ -25,7 +26,7 @@ const service = services.find((s) => s.slug === guide.service)!;
     <p class="eyebrow">{guide.category}</p>
     <h1>{guide.title}</h1>
     <p class="lead">{guide.description}</p>
-    <img width="764" height="507" src={`/images/${guide.image}.webp`} alt="" />
+    <img width="764" height="507" src={sitePath(`/images/${guide.image}.webp`)} alt="" />
     {guide.sections.map(([title, body]) => (
       <section>
         <h2>{title}</h2>
@@ -50,7 +51,7 @@ const service = services.find((s) => s.slug === guide.service)!;
       This guide provides general information. Ask a qualified professional how it applies to your
       business.
     </p>
-    <a class="text-link" href={`/services/${service.slug}/`}>
+    <a class="text-link" href={sitePath(`/services/${service.slug}/`)}>
       Explore {service.title} <ArrowRight size={18} />
     </a>
   </article>

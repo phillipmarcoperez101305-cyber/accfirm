@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "../lib/site";
 import Brand from "./Brand.astro";
 import { ArrowUpRight, ChevronDown, Menu, X } from "@lucide/astro";
 import { services } from "../data/firm";
@@ -9,7 +10,7 @@ const links = [
   ["insights", "Insights"],
   ["faqs", "FAQs"],
 ];
-const current = Astro.url.pathname.split("/")[1] || "home";
+const current = Astro.url.pathname.slice(sitePath("/").length).split("/")[0] || "home";
 ---
 
 <header class="site-header">
@@ -28,16 +29,20 @@ const current = Astro.url.pathname.split("/")[1] || "home";
               {label} <ChevronDown size={15} />
             </button>
             <div id="service-links" hidden>
-              <a href="/#services">
+              <a href={sitePath("/#services")}>
                 All services <ArrowUpRight size={19} />
               </a>
               {services.map((s) => (
-                <a href={`/services/${s.slug}/`}>{s.title}</a>
+                <a href={sitePath(`/services/${s.slug}/`)}>{s.title}</a>
               ))}
             </div>
           </div>
         ) : (
-          <a data-section={id} href={`/#${id}`} class:list={["nav-link", { active: current === id }]}>
+          <a
+            data-section={id}
+            href={sitePath(`/#${id}`)}
+            class:list={["nav-link", { active: current === id }]}
+          >
             {label}
           </a>
         ),

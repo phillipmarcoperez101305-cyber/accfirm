@@ -1,5 +1,9 @@
-<a class="brand" href="/" aria-label="Cyrell and Co Inc. home">
-  <img width="47" height="47" src="/mark.svg" alt="" />
+---
+import { sitePath } from "../lib/site";
+---
+
+<a class="brand" href={sitePath("/")} aria-label="Cyrell and Co Inc. home">
+  <img width="47" height="47" src={sitePath("/mark.svg")} alt="" />
   <span>
     Cyrell<span class="amp">&amp;</span>Co<span class="inc"> Inc.</span>
   </span>

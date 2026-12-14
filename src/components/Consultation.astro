@@ -1,4 +1,5 @@
 ---
+import { onPages, sitePath } from "../lib/site";
 import { ArrowRight, Check, X } from "@lucide/astro";
 import { services, email } from "../data/firm";
 ---
@@ -11,7 +12,11 @@ import { services, email } from "../data/firm";
     <p class="eyebrow">Cyrell&amp;Co Inc.</p>
     <h2 id="dialog-title">Book a consultation</h2>
     <form>
-      <p>Tell us what you need. We’ll email you to agree on a time.</p>
+      <p>
+        {onPages
+          ? "Prepare a short email for our team. You’ll review and send it from your email account."
+          : "Tell us what you need. We’ll email you to agree on a time."}
+      </p>
       <label>
         Full name
         <input
@@ -64,7 +69,7 @@ import { services, email } from "../data/firm";
         <input name="consent" type="checkbox" required />
         <span>
           I agree to Cyrell&amp;Co Inc. using my details to respond to this request as described in the{" "}
-          <a href="/privacy/" target="_blank" rel="noopener">
+          <a href={sitePath("/privacy/")} target="_blank" rel="noopener">
             privacy notice
           </a>
           .
@@ -73,11 +78,34 @@ import { services, email } from "../data/firm";
       <p class="error" role="alert" hidden>
         We couldn’t save your request. Please try again or email <a href={`mailto:${email}`}>{email}</a>.
       </p>
-      <button class="btn btn-blue" type="submit">
-        <span>Request consultation</span>
+      <button class="btn btn-primary" type="submit">
+        <span>{onPages ? "Prepare email" : "Request consultation"}</span>
         <ArrowRight size={19} />
       </button>
     </form>
+    {onPages && (
+      <div class="draft" data-recipient={email} hidden tabindex="-1">
+        <p>
+          Send the message below to <strong>{email}</strong> to request a meeting. We’ll reply to arrange
+          a time.
+        </p>
+        <label>
+          Your message<textarea readonly rows="6"></textarea>
+        </label>
+        <a class="btn btn-primary" id="open-mail">
+          Open email app <ArrowRight size={19} />
+        </a>
+        <div class="draft-actions">
+          <button type="button" class="text-link" id="edit-request">
+            Edit
+          </button>
+          <button type="button" class="text-link" id="copy-request">
+            Copy message
+          </button>
+        </div>
+        <small role="status"></small>
+      </div>
+    )}
     <div class="success" hidden tabindex="-1">
       <Check size={32} />
       <p>
@@ -100,9 +128,28 @@ import { services, email } from "../data/firm";
   const submit = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
   const success = dialog.querySelector<HTMLElement>(".success")!;
   const title = dialog.querySelector("h2")!;
+  const draft = dialog.querySelector<HTMLElement>(".draft");
+  const message = draft?.querySelector("textarea");
+  const status = draft?.querySelector("small");
+  draft?.querySelector("#edit-request")?.addEventListener("click", () => {
+    title.textContent = "Book a consultation";
+    draft.hidden = true;
+    form.hidden = false;
+    form.querySelector("input")!.focus();
+  });
+  draft?.querySelector("#copy-request")?.addEventListener("click", async () => {
+    if (!message || !status) return;
+    try {
+      await navigator.clipboard.writeText(message.value);
+      status.textContent = "Copied. Paste this into an email to " + draft.dataset.recipient + ".";
+    } catch {
+      message.select();
+      status.textContent = "Select Copy on your device to copy the highlighted message.";
+    }
+  });
   document.querySelectorAll<HTMLElement>("[data-book]").forEach((button) => {
     button.addEventListener("click", () => {
-      if (!success.hidden && !dialog.open) reset();
+      if (!success.hidden || (draft && !draft.hidden)) reset();
       if (!submit.disabled) form.querySelector("select")!.value = button.dataset.service || "general";
       dialog.showModal();
       if (window.innerWidth > 700) form.querySelector("input")!.focus();
@@ -113,6 +160,7 @@ import { services, email } from "../data/firm";
     form.reset();
     form.hidden = false;
     success.hidden = true;
+    if (draft) draft.hidden = true;
   }
   dialog
     .querySelectorAll(".close, .success button")
@@ -124,6 +172,34 @@ import { services, email } from "../data/firm";
     event.preventDefault();
     if (submit.disabled) return;
     const values = Object.fromEntries(new FormData(form));
+    if (draft && message && status) {
+      const service = form.querySelector("select")!.selectedOptions[0].text;
+      const subject = "Consultation request – " + service;
+      const body = [
+        "Hello Cyrell&Co,",
+        "",
+        "I’d like to arrange a consultation.",
+        "Service: " + service,
+        String(values.message).trim(),
+        "",
+        String(values.name).trim(),
+        String(values.email).trim(),
+      ].join("\n");
+      message.value = body;
+      status.textContent = "";
+      draft.querySelector<HTMLAnchorElement>("#open-mail")!.href =
+        "mailto:" +
+        draft.dataset.recipient +
+        "?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(body);
+      title.textContent = "Review your email";
+      form.hidden = true;
+      draft.hidden = false;
+      draft.focus();
+      return;
+    }
     submit.disabled = true;
     submit.querySelector("span")!.textContent = "Sending…";
     error.hidden = true;

@@ -12,7 +12,8 @@
     "build": "astro build",
     "start": "node dist/server/entry.mjs",
     "test": "node --test",
-    "inquiries": "node scripts/inquiries.mjs"
+    "inquiries": "node scripts/inquiries.mjs",
+    "build:pages": "astro build --mode pages --outDir dist-pages --base /accfirm/ --site https://phillipmarcoperez101305-cyber.github.io"
   },
   "dependencies": {
     "@astrojs/node": "^11.2.0",

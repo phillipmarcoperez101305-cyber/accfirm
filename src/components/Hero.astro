@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "../lib/site";
 import { ArrowUpRight, ArrowDown, ArrowLeft, ArrowRight } from "@lucide/astro";
 const slides = [
   {
@@ -43,7 +44,7 @@ const slides = [
         <div class:list={["slide", slide.image]} hidden={i !== 0}>
           <img
             class="hero-image"
-            src={`/images/${slide.image}.webp`}
+            src={sitePath(`/images/${slide.image}.webp`)}
             alt=""
             fetchpriority={i === 0 ? "high" : "low"}
           />
@@ -57,10 +58,10 @@ const slides = [
             </Heading>
             <p class="hero-intro">{slide.copy}</p>
             <div class="actions">
-              <button class="btn btn-blue" data-book data-service={i ? slide.href.split("/")[2] : ""}>
+              <button class="btn btn-primary" data-book data-service={i ? slide.href.split("/")[2] : ""}>
                 Book a consultation <ArrowUpRight size={22} />
               </button>
-              <a class="btn btn-outline" href={slide.href}>
+              <a class="btn btn-outline" href={sitePath(slide.href)}>
                 {slide.action} <Arrow size={19} />
               </a>
             </div>

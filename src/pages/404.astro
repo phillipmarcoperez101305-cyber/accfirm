@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "../lib/site";
 import Layout from "../layouts/Layout.astro";
 import { ArrowLeft } from "@lucide/astro";
 ---
@@ -8,7 +9,7 @@ import { ArrowLeft } from "@lucide/astro";
     <div class="wrap">
       <p class="eyebrow">Error 404</p>
       <h1>Page not found.</h1>
-      <a href="/" class="btn btn-blue">
+      <a href={sitePath("/")} class="btn btn-primary">
         <ArrowLeft size={20} />
         Back to home
       </a>
