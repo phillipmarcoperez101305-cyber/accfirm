@@ -1,0 +1,47 @@
+export const guides = [
+  {
+    slug: "month-end-checklist",
+    title: "A month-end checklist for small businesses",
+    category: "Bookkeeping",
+    image: "records",
+    description: "A short monthly routine can save hours at year-end. Start by collecting the records for one month and finish with a short list of questions for your accountant.",
+    sections: [
+      ["Gather records in one place", "Create a folder for the month with separate sections for sales, purchases, bank statements, and payroll. Include statements from e-wallets and online marketplaces. Download the underlying transactions as well as the payout summary. A single deposit may cover dozens of orders."],
+      ["Match the deposits", "Compare each bank deposit with the sales it represents. For example, a marketplace might transfer ₱9,700 for ₱10,000 of orders after a ₱300 service fee. Keep evidence of both the gross sale and the fee so you can explain the difference."],
+      ["Check what is still outstanding", "List invoices that customers have yet to pay, bills you owe, and transfers between accounts still in transit. If a transaction looks unfamiliar, mark it for review. Guessing its category can make the next reconciliation harder."],
+      ["Review the month", "Compare revenue, major expenses, and cash balances with last month. Write down the reason for any large change and assign a follow-up date to each unresolved item. Save the reconciled reports alongside the source records."],
+    ],
+    checklist: ["Download bank and e-wallet activity", "Match invoices, payments, and fees", "Review unpaid customer and supplier balances", "Save reports and list unresolved items"],
+    service: "bookkeeping",
+  },
+  {
+    slug: "bir-filing-calendar",
+    title: "How to build your BIR filing calendar",
+    category: "Tax & Compliance",
+    image: "planning",
+    description: "Your filing schedule depends on your registration, tax types, and reporting periods. Use these steps to build a calendar that reflects your own obligations.",
+    sections: [
+      ["Check your registration", "Start with your current BIR Certificate of Registration and any subsequent updates. List the tax types that apply to your business. Confirm the list with your accountant if your activities, employees, or registration have changed."],
+      ["Look up the current dates", "Compare your list with the Bureau of Internal Revenue’s tax calendar and recent advisories. Confirm the form, period covered, filing method, and any separate payment deadline. The dates another business follows may differ from yours."],
+      ["Set earlier internal reminders", "Work backward from each official deadline. Set a date to gather invoices and certificates, a second date to review the figures, and a third for the authorized person to approve payment. Name someone responsible for each step."],
+      ["Keep evidence of completion", "Save the filed return, submission confirmation, payment evidence where applicable, and supporting schedules together. Record the filing date in your calendar. Check for new advisories before rolling the dates forward to the next period."],
+    ],
+    checklist: ["Confirm registered tax types", "Verify dates against current BIR guidance", "Assign review and payment responsibilities", "Archive filing and payment confirmations"],
+    service: "tax-compliance",
+  },
+  {
+    slug: "cash-flow",
+    title: "Why a profitable business can run short of cash",
+    category: "Business Advisory",
+    image: "advisory",
+    description: "A strong month of sales can still leave you scrambling for payroll. Understanding when money moves helps you spot the gap early.",
+    sections: [
+      ["Look at the timing of sales", "Imagine completing a ₱100,000 project in April with ₱65,000 in costs paid that month. The client will pay in May. Under accrual accounting, the project could show ₱35,000 of profit in April while using ₱65,000 of your available cash."],
+      ["Follow the money beyond expenses", "Buying equipment, paying loan principal, or putting cash into inventory can use funds without appearing as an equivalent expense that month. Compare movements in your bank account with changes in what you own and owe."],
+      ["Build a weekly forecast", "Write down the cash available today. For each of the next 13 weeks, add payments you realistically expect to collect and subtract amounts due for suppliers, payroll, taxes, loans, and other commitments. Carry each closing balance into the next week."],
+      ["Test a late payment", "Move the largest expected receipt back by two weeks. Find the lowest cash balance in the revised forecast. If it falls below what you need, consider following up on invoices, negotiating payment terms in advance, or delaying a discretionary purchase."],
+    ],
+    checklist: ["Confirm today’s available balance", "Forecast receipts by expected payment date", "Include loan payments and equipment purchases", "Test a two-week delay in collections"],
+    service: "business-advisory",
+  },
+] as const;

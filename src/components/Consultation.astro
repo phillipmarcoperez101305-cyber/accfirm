@@ -1,0 +1,150 @@
+---
+import { ArrowRight, Check, X } from "@lucide/astro";
+import { services, email } from "../data/firm";
+---
+
+<dialog id="consult" aria-labelledby="dialog-title">
+  <div class="modal">
+    <button class="circle close" aria-label="Close dialog">
+      <X size={21} />
+    </button>
+    <p class="eyebrow">Cyrell&amp;Co Inc.</p>
+    <h2 id="dialog-title">Book a consultation</h2>
+    <form>
+      <p>Tell us what you need. We’ll email you to agree on a time.</p>
+      <label>
+        Full name
+        <input
+          required
+          name="name"
+          pattern=".*\S.*"
+          title="Please enter your name."
+          autocomplete="name"
+          maxlength="100"
+          placeholder="Your full name"
+        />
+      </label>
+      <label>
+        Email address
+        <input
+          required
+          type="email"
+          pattern=".+@.+\..+"
+          title="Please enter your full email address."
+          name="email"
+          autocomplete="email"
+          maxlength="254"
+          placeholder="you@example.com"
+        />
+      </label>
+      <label>
+        How can we help?
+        <select name="service">
+          <option value="general">I’d like a recommendation</option>
+          {services.map((s) => (
+            <option value={s.slug}>{s.title}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Message <span>(optional)</span>
+        <textarea
+          name="message"
+          rows="3"
+          maxlength="1200"
+          placeholder="Your goals, questions, or preferred meeting times"
+        ></textarea>
+      </label>
+      <small>Leave out financial records, tax IDs, and passwords.</small>
+      <label hidden>
+        Website
+        <input name="website" tabindex="-1" autocomplete="off" />
+      </label>
+      <label class="consent">
+        <input name="consent" type="checkbox" required />
+        <span>
+          I agree to Cyrell&amp;Co Inc. using my details to respond to this request as described in the{" "}
+          <a href="/privacy/" target="_blank" rel="noopener">
+            privacy notice
+          </a>
+          .
+        </span>
+      </label>
+      <p class="error" role="alert" hidden>
+        We couldn’t save your request. Please try again or email <a href={`mailto:${email}`}>{email}</a>.
+      </p>
+      <button class="btn btn-blue" type="submit">
+        <span>Request consultation</span>
+        <ArrowRight size={19} />
+      </button>
+    </form>
+    <div class="success" hidden tabindex="-1">
+      <Check size={32} />
+      <p>
+        We’ve received your request. We’ll email you to arrange your consultation. Your meeting time is
+        still to be confirmed.
+      </p>
+      <p>
+        Reference <strong></strong>
+      </p>
+      <button type="button" class="btn btn-ink">
+        Done
+      </button>
+    </div>
+  </div>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#consult")!;
+  const form = dialog.querySelector("form")!;
+  const error = form.querySelector<HTMLElement>(".error")!;
+  const submit = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+  const success = dialog.querySelector<HTMLElement>(".success")!;
+  const title = dialog.querySelector("h2")!;
+  document.querySelectorAll<HTMLElement>("[data-book]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!success.hidden && !dialog.open) reset();
+      if (!submit.disabled) form.querySelector("select")!.value = button.dataset.service || "general";
+      dialog.showModal();
+      if (window.innerWidth > 700) form.querySelector("input")!.focus();
+    });
+  });
+  function reset() {
+    title.textContent = "Book a consultation";
+    form.reset();
+    form.hidden = false;
+    success.hidden = true;
+  }
+  dialog
+    .querySelectorAll(".close, .success button")
+    .forEach((b) => b.addEventListener("click", () => dialog.close()));
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    const values = Object.fromEntries(new FormData(form));
+    submit.disabled = true;
+    submit.querySelector("span")!.textContent = "Sending…";
+    error.hidden = true;
+    try {
+      const response = await fetch("/api/consultations/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      if (response.status !== 201) throw new Error("Request failed");
+      const { reference } = await response.json();
+      form.hidden = true;
+      success.hidden = false;
+      title.textContent = "Request received";
+      success.querySelector("strong")!.textContent = reference;
+      success.focus();
+    } catch {
+      error.hidden = false;
+    } finally {
+      submit.disabled = false;
+      submit.querySelector("span")!.textContent = "Request consultation";
+    }
+  });
+</script>

@@ -1,0 +1,110 @@
+---
+import Brand from "./Brand.astro";
+import { ArrowUpRight, ChevronDown, Menu, X } from "@lucide/astro";
+import { services } from "../data/firm";
+const links = [
+  ["home", "Home"],
+  ["services", "Services"],
+  ["about", "About Us"],
+  ["insights", "Insights"],
+  ["faqs", "FAQs"],
+];
+const current = Astro.url.pathname.split("/")[1] || "home";
+---
+
+<header class="site-header">
+  <div class="wrap navbar">
+    <Brand />
+    <nav aria-label="Main navigation" id="main-nav">
+      {links.map(([id, label]) =>
+        id === "services" ? (
+          <div class="service-menu">
+            <button
+              class:list={["nav-link", { active: current === id }]}
+              data-section={id}
+              aria-expanded="false"
+              aria-controls="service-links"
+            >
+              {label} <ChevronDown size={15} />
+            </button>
+            <div id="service-links" hidden>
+              <a href="/#services">
+                All services <ArrowUpRight size={19} />
+              </a>
+              {services.map((s) => (
+                <a href={`/services/${s.slug}/`}>{s.title}</a>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <a data-section={id} href={`/#${id}`} class:list={["nav-link", { active: current === id }]}>
+            {label}
+          </a>
+        ),
+      )}
+    </nav>
+    <div class="nav-actions">
+      <a href="#contact" class="btn btn-ink">
+        Get in touch <ArrowUpRight size={20} />
+      </a>
+      <button
+        id="toggle-menu"
+        aria-controls="main-nav"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+      >
+        <Menu />
+        <X />
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+  const nav = document.querySelector<HTMLElement>("#main-nav")!;
+  const toggle = document.querySelector<HTMLButtonElement>("#toggle-menu")!;
+  const services = nav.querySelector<HTMLButtonElement>(".service-menu button")!;
+  const links = document.querySelector<HTMLElement>("#service-links")!;
+
+  function showServices(open: boolean) {
+    services.setAttribute("aria-expanded", String(open));
+    links.hidden = !open;
+  }
+  function showNav(open: boolean) {
+    toggle.setAttribute("aria-expanded", String(open));
+    nav.classList.toggle("open", open);
+    if (!open) showServices(false);
+  }
+  services.addEventListener("click", () => showServices(Boolean(links.hidden)));
+  toggle.addEventListener("click", () => showNav(!nav.classList.contains("open")));
+  document.addEventListener("click", (evt) => {
+    const target = evt.target as Element;
+    if (!target.closest(".service-menu")) showServices(false);
+    if (!target.closest(".navbar") || target.closest("a")) showNav(false);
+  });
+  document.addEventListener("focusin", (evt) => {
+    const target = evt.target as Element;
+    if (!target.closest(".service-menu")) showServices(false);
+    if (!target.closest(".navbar")) showNav(false);
+  });
+  document.addEventListener("keydown", (evt) => {
+    if (evt.key !== "Escape") return;
+    if (!links.hidden) {
+      showServices(false);
+      services.focus();
+    } else if (nav.classList.contains("open")) {
+      showNav(false);
+      toggle.focus();
+    }
+  });
+  const sections = Array.from(document.querySelectorAll<HTMLElement>("main > section[id]"));
+  if (document.querySelector("main #home")) {
+    const markSection = () => {
+      const active = sections.filter((s) => s.getBoundingClientRect().top <= 150).at(-1);
+      for (const el of nav.querySelectorAll<HTMLElement>("[data-section]")) {
+        el.classList.toggle("active", el.dataset.section === active?.id);
+      }
+    };
+    markSection();
+    window.addEventListener("scroll", markSection, { passive: true });
+  }
+</script>

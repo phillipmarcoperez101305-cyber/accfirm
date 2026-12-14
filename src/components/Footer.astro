@@ -1,0 +1,55 @@
+---
+import { ArrowUp, ArrowUpRight, Mail, MapPin } from "@lucide/astro";
+import { email, location, services } from "../data/firm";
+import Brand from "./Brand.astro";
+---
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-head">
+      <div>
+        <p class="eyebrow">Get in touch</p>
+        <h2>
+          Let’s talk <em>numbers.</em>
+        </h2>
+      </div>
+      <button class="btn btn-blue" data-book>
+        Book a consultation <ArrowUpRight size={22} />
+      </button>
+    </div>
+    <div class="footer-links">
+      <div class="address">
+        <Brand />
+        <p>
+          <MapPin size={18} />
+          {location}
+        </p>
+        <a href={`mailto:${email}`}>
+          <Mail size={18} />
+          {email}
+        </a>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <a href="/#about">About us</a>
+        <a href="/#insights">Insights</a>
+        <a href="/#faqs">FAQs</a>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <div class="footer-services">
+          {services.map((s) => (
+            <a href={`/services/${s.slug}/`}>{s.title}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div class="fine-print">
+      <span>© {new Date().getFullYear()} Cyrell&amp;Co Inc. All rights reserved.</span>
+      <a href="/privacy/">Privacy notice</a>
+      <a href="#top">
+        Back to top <ArrowUp size={16} />
+      </a>
+    </div>
+  </div>
+</footer>

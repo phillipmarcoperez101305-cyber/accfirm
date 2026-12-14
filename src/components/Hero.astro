@@ -1,0 +1,115 @@
+---
+import { ArrowUpRight, ArrowDown, ArrowLeft, ArrowRight } from "@lucide/astro";
+const slides = [
+  {
+    image: "clarity",
+    label: "Accounting & Advisory",
+    line1: "Financial clarity.",
+    line2: "Confident",
+    emphasis: "growth.",
+    copy: "Personalized accounting, tax, and advisory services for businesses and individuals in Davao City, Philippines.",
+    href: "#services",
+    action: "Explore services",
+  },
+  {
+    image: "planning",
+    label: "Tax & Compliance",
+    line1: "Plan for taxes.",
+    line2: "Stay",
+    emphasis: "ahead.",
+    copy: "Get a clear filing calendar, organized records, and help preparing the BIR returns that apply to your business.",
+    href: "/services/tax-compliance/",
+    action: "Tax services",
+  },
+  {
+    image: "advisory",
+    label: "Business Advisory",
+    line1: "Better forecasts.",
+    line2: "Smarter",
+    emphasis: "decisions.",
+    copy: "Understand your cash flow and weigh the cost of your next hire, purchase, or expansion before you commit.",
+    href: "/services/business-advisory/",
+    action: "Advisory services",
+  },
+];
+---
+
+<section class="hero" id="home" aria-roledescription="carousel" aria-label="Our approach">
+  <div class="slides" aria-live="polite">
+    {slides.map((slide, i) => {
+      const Heading = i === 0 ? "h1" : "h2";
+      const Arrow = i === 0 ? ArrowDown : ArrowUpRight;
+      return (
+        <div class:list={["slide", slide.image]} hidden={i !== 0}>
+          <img
+            class="hero-image"
+            src={`/images/${slide.image}.webp`}
+            alt=""
+            fetchpriority={i === 0 ? "high" : "low"}
+          />
+          <div class="wrap hero-content">
+            <p class="eyebrow">{slide.label}</p>
+            <Heading class="headline">
+              {slide.line1}
+              <br />
+              {slide.line2 + " "}
+              <em>{slide.emphasis}</em>
+            </Heading>
+            <p class="hero-intro">{slide.copy}</p>
+            <div class="actions">
+              <button class="btn btn-blue" data-book data-service={i ? slide.href.split("/")[2] : ""}>
+                Book a consultation <ArrowUpRight size={22} />
+              </button>
+              <a class="btn btn-outline" href={slide.href}>
+                {slide.action} <Arrow size={19} />
+              </a>
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+  <div class="wrap controls">
+    <button class="circle" aria-label="Previous slide">
+      <ArrowLeft size={20} />
+    </button>
+    <button class="circle" aria-label="Next slide">
+      <ArrowRight size={20} />
+    </button>
+    <div class="slide-count" aria-hidden="true">
+      <span>01</span>
+      <div class="progress"></div>03
+    </div>
+  </div>
+</section>
+<script>
+  const hero = document.querySelector<HTMLElement>(".hero")!;
+  const slides = hero.querySelectorAll<HTMLElement>(".slide");
+  const counter = hero.querySelector(".slide-count span")!;
+  let current = 0;
+  function step(by: number) {
+    slides[current].hidden = true;
+    current = (current + by + slides.length) % slides.length;
+    slides[current].hidden = false;
+    counter.textContent = String(current + 1).padStart(2, "0");
+    hero.style.setProperty("--progress", ((current + 1) * 100) / slides.length + "%");
+  }
+  hero.querySelectorAll(".controls button").forEach((button, i) => {
+    button.addEventListener("click", () => step(i === 0 ? -1 : 1));
+  });
+  let start: Touch | undefined;
+  hero.addEventListener(
+    "touchstart",
+    (e) => {
+      start = e.touches[0];
+    },
+    { passive: true },
+  );
+  hero.addEventListener("touchend", (e) => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > Math.max(65, 1.5 * Math.abs(dy))) step(dx > 0 ? -1 : 1);
+    start = undefined;
+  });
+</script>

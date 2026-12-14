@@ -1,0 +1,48 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { email, location } from "../data/firm";
+import { ArrowLeft } from "@lucide/astro";
+---
+
+<Layout
+  title="Privacy notice | Cyrell&Co Inc."
+  description="How Cyrell&Co Inc. handles information you submit when requesting a consultation."
+>
+  <article class="wrap article">
+    <div class="byline">
+      <a class="text-link" href="/">
+        <ArrowLeft size={18} />
+        Home
+      </a>
+    </div>
+    <h1>Privacy notice</h1>
+    <p class="lead">
+      This notice explains how Cyrell&amp;Co Inc. in {location} handles consultation requests.
+    </p>
+    <h2>What we collect</h2>
+    <p>
+      We collect your name, email address, service selection, and any message you choose to send. We also
+      record when you submit the form and assign a reference. Please leave out tax numbers, bank details,
+      employee records, passwords, and other sensitive data.
+    </p>
+    <h2>How we use your details</h2>
+    <p>
+      With your consent, we use this information to understand your inquiry, reply to you, and arrange a
+      consultation. Our website temporarily uses connection information to limit spam. The site does not
+      use advertising cookies.
+    </p>
+    <h2>Storage and access</h2>
+    <p>
+      Requests are stored on our server for the team handling inquiries. Hosting and email providers may
+      process data to deliver these services. The website clears requests older than 90 days on the next
+      submission or inquiry review. Any email correspondence or records required for an engagement are
+      handled separately.
+    </p>
+    <h2>Your choices</h2>
+    <p>
+      To access, correct, or request deletion of your information, withdraw consent, or ask about
+      privacy, write to <a href={`mailto:${email}`}>{email}</a>. Please include your request reference if
+      you have it. You may also raise concerns with the Philippine National Privacy Commission.
+    </p>
+  </article>
+</Layout>
